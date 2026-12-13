@@ -89,6 +89,12 @@ pub const Shadow = struct {
     range: ?u32 = null,
     /// How fast the shadow fades, 1 to 4. null: not written.
     render_power: ?u32 = null,
+    /// The focused window's shadow color. A role follows the theme the look is worn with.
+    /// null: each app's own.
+    active: ?BorderColor = null,
+    /// Unfocused windows' shadow color. null: derived from `active` through the theme's
+    /// `state.inactive` when that is set, else each app's own.
+    inactive: ?BorderColor = null,
 };
 
 /// A glow inside windows.
