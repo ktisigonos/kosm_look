@@ -1,0 +1,22 @@
+.{
+    .name = .kosm_look,
+    .version = "0.0.0",
+    .fingerprint = 0xe8233cf62e6f3539, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{
+        .kosm = .{
+            .url = "git+https://git.nnstdios.com/ktisigonos/kosm?ref=master#55012a9449f76b7512c221cdf6aab8907b101f09",
+            .hash = "kosm-0.0.0-YCShsmjXHADC5yeOIWiJ5vUYu73srRaq2TlaGVbYnG35",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "root.zig",
+        "Look.zig",
+        "Fonts.zig",
+        "Values.zig",
+        "Mapping.zig",
+        "README.md",
+    },
+}
