@@ -62,8 +62,8 @@ value is up to the app; `kosm_base`'s README lists its apps for each.
 | `shadow.enabled` | whether windows cast shadows at all, apart from how far |
 | `shadow.range`, `shadow.render_power` | how far shadows reach in pixels, and how fast they fade (1 to 4) |
 | `shadow.active`, `shadow.inactive` | the shadows' colors, as `borders.active`; null inactive: the active one dimmed; both null: each app's own |
-| `glow.enabled` | whether windows glow at all, apart from how far; null: on when `glow.range` is above 0 |
-| `glow.range`, `glow.render_power` | how far a glow inside windows reaches (with `glow.enabled` null, 0 turns it off), and how fast it fades |
+| `glow.enabled` | whether windows glow at all, apart from how far; null: worn with a picture's traits, on when the picture glows |
+| `glow.range`, `glow.render_power` | how far a glow inside windows reaches, and how fast it fades |
 | `glow.active`, `glow.inactive` | the glow's colors, as `borders.active`; null: the borders' colors |
 | `blur.enabled`, `blur.size`, `blur.passes` | whether translucent windows blur what is behind them, how far in pixels, and how many passes; translucency itself is the theme's `background_alpha` |
 | `cursor.name`, `cursor.size` | the cursor theme and its size in pixels; null name: an app drawing its own cursor theme names it |
@@ -94,7 +94,7 @@ per trait with its `weight` and the trait values `low` and `high` its part rises
 | `border_size` | thinner for softer pictures; 1..3 |
 | `padding` | roomier for softer pictures; 6..14 |
 | `shadow_range`, `shadow_render_power` | wider and slower to fade for softer pictures; 4..20 and 2..4 |
-| `glow_range`, `glow_render_power` | wider and slower to fade the more the picture glows, 0 turning it off; 0..15 and 2..4 |
+| `glow_range`, `glow_render_power` | wider and slower to fade the more the picture glows; 0..15 and 2..4; a range above 0 also turns `glow.enabled` on, and 0 off, unless the look sets it |
 | `glow_color` | `bool`: `glow.active` takes the color of what glows in the picture, `glow.inactive` following it; default false, so glows match the borders |
 
 # ☦

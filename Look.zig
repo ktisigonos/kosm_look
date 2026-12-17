@@ -70,7 +70,9 @@ pub fn fromTraits(look: Look, theme: kosm.Theme, mapping: Mapping) Look {
     values.padding = mapping.padding.wholeAt(traits);
     values.shadow.range = mapping.shadow_range.wholeAt(traits);
     values.shadow.render_power = mapping.shadow_render_power.wholeAt(traits);
-    values.glow.range = mapping.glow_range.wholeAt(traits);
+    const glow_range = mapping.glow_range.wholeAt(traits);
+    values.glow.range = glow_range;
+    if (values.glow.enabled == null) values.glow.enabled = glow_range > 0;
     values.glow.render_power = mapping.glow_render_power.wholeAt(traits);
     if (mapping.glow_color) if (traits.glow_color) |color| {
         values.glow.active = .{ .color = color };
@@ -160,9 +162,11 @@ test "a picture that glows gets a glow, in its glow's color only when asked, and
     const neon = kosm.hex("ff00cc");
     const glowing = wornWith(.{ .glow = 1, .glow_color = neon }, .{ .glow_color = true });
     try testing.expectEqual(15, glowing.values.glow.range.?);
+    try testing.expect(glowing.values.glow.enabled.?);
     try testing.expectEqual(neon, glowing.values.glow.active.?.color);
     const dull = wornWith(.{ .glow = 0 }, .{});
     try testing.expectEqual(0, dull.values.glow.range.?);
+    try testing.expect(!dull.values.glow.enabled.?);
     try testing.expectEqual(null, dull.values.glow.active);
     const own_color = wornWith(.{ .glow = 1, .glow_color = neon }, .{});
     try testing.expectEqual(null, own_color.values.glow.active);

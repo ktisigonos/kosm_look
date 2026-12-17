@@ -33,7 +33,8 @@ shadow_range: Rule = .{ .range = .{ .min = 4, .max = 20 }, .from = .{ .softness 
 /// `shadow.render_power` (1..4, how fast the shadow fades), slower for softer pictures.
 /// Default: 2..4.
 shadow_render_power: Rule = .{ .range = .{ .min = 2, .max = 4 }, .from = .{ .softness = falling } },
-/// `glow.range`, wider the more the picture glows; 0 turns the glow off. Default: 0..15.
+/// `glow.range`, wider the more the picture glows; unless the look sets `glow.enabled`, a range
+/// above 0 turns the glow on and 0 off. Default: 0..15.
 glow_range: Rule = .{ .range = .{ .min = 0, .max = 15 }, .from = .{ .glow = rising } },
 /// `glow.render_power` (1..4, how fast the glow fades), slower the more the picture glows.
 /// Default: 2..4.

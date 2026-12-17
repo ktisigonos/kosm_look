@@ -101,10 +101,10 @@ pub const Shadow = struct {
 
 /// A glow inside windows.
 pub const Glow = struct {
-    /// Whether windows glow at all, apart from how far. null: on when `range` is above 0, else
-    /// not written.
+    /// Whether windows glow at all, apart from how far. null: a look worn with a picture's
+    /// traits glows when the picture does, else not written.
     enabled: ?bool = null,
-    /// How far the glow reaches into the window, in pixels; with `enabled` null, 0 turns it off.
+    /// How far the glow reaches into the window, in pixels; turns nothing on or off.
     /// null: not written.
     range: ?u32 = null,
     /// How fast the glow fades, 1 to 4. null: not written.
