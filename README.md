@@ -59,9 +59,11 @@ value is up to the app; `kosm_base`'s README lists its apps for each.
 | `rounding_power` | how round corners are, 2 a circle's curve, higher nearer a square |
 | `gaps.inner`, `gaps.outer` | space between windows, and between windows and the screen's edges, in pixels |
 | `padding` | space between content and its window's edge, in pixels |
+| `shadow.enabled` | whether windows cast shadows at all, apart from how far |
 | `shadow.range`, `shadow.render_power` | how far shadows reach in pixels, and how fast they fade (1 to 4) |
 | `shadow.active`, `shadow.inactive` | the shadows' colors, as `borders.active`; null inactive: the active one dimmed; both null: each app's own |
-| `glow.range`, `glow.render_power` | how far a glow inside windows reaches (0 turns it off), and how fast it fades |
+| `glow.enabled` | whether windows glow at all, apart from how far; null: on when `glow.range` is above 0 |
+| `glow.range`, `glow.render_power` | how far a glow inside windows reaches (with `glow.enabled` null, 0 turns it off), and how fast it fades |
 | `glow.active`, `glow.inactive` | the glow's colors, as `borders.active`; null: the borders' colors |
 | `blur.enabled`, `blur.size`, `blur.passes` | whether translucent windows blur what is behind them, how far in pixels, and how many passes; translucency itself is the theme's `background_alpha` |
 | `cursor.name`, `cursor.size` | the cursor theme and its size in pixels; null name: an app drawing its own cursor theme names it |

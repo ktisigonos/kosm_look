@@ -85,7 +85,9 @@ pub const Blur = struct {
 
 /// Shadows of windows and menus.
 pub const Shadow = struct {
-    /// How far the shadow reaches, in pixels. null: not written.
+    /// Whether windows cast shadows at all, apart from how far. null: not written.
+    enabled: ?bool = null,
+    /// How far the shadow reaches, in pixels; turns nothing on or off. null: not written.
     range: ?u32 = null,
     /// How fast the shadow fades, 1 to 4. null: not written.
     render_power: ?u32 = null,
@@ -99,7 +101,11 @@ pub const Shadow = struct {
 
 /// A glow inside windows.
 pub const Glow = struct {
-    /// How far the glow reaches into the window, in pixels; 0 turns it off. null: not written.
+    /// Whether windows glow at all, apart from how far. null: on when `range` is above 0, else
+    /// not written.
+    enabled: ?bool = null,
+    /// How far the glow reaches into the window, in pixels; with `enabled` null, 0 turns it off.
+    /// null: not written.
     range: ?u32 = null,
     /// How fast the glow fades, 1 to 4. null: not written.
     render_power: ?u32 = null,
