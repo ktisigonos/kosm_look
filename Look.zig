@@ -68,7 +68,8 @@ pub fn fromTraits(look: Look, theme: kosm.Theme, mapping: Mapping) Look {
     values.gaps = .{ .inner = mapping.gaps_inner.wholeAt(traits), .outer = mapping.gaps_outer.wholeAt(traits) };
     values.border_size = mapping.border_size.wholeAt(traits);
     values.padding = mapping.padding.wholeAt(traits);
-    values.shadow = .{ .range = mapping.shadow_range.wholeAt(traits), .render_power = mapping.shadow_render_power.wholeAt(traits) };
+    values.shadow.range = mapping.shadow_range.wholeAt(traits);
+    values.shadow.render_power = mapping.shadow_render_power.wholeAt(traits);
     values.glow.range = mapping.glow_range.wholeAt(traits);
     values.glow.render_power = mapping.glow_render_power.wholeAt(traits);
     if (mapping.glow_color) if (traits.glow_color) |color| {
@@ -165,6 +166,20 @@ test "a picture that glows gets a glow, in its glow's color only when asked, and
     try testing.expectEqual(null, dull.values.glow.active);
     const own_color = wornWith(.{ .glow = 1, .glow_color = neon }, .{});
     try testing.expectEqual(null, own_color.values.glow.active);
+}
+
+test "a picture sets how far shadows and glows reach, keeping whether they are on and the shadows' colors" {
+    var look = default;
+    look.values.shadow = .{ .enabled = false, .active = .{ .role = .warning } };
+    look.values.glow.enabled = false;
+    var input = default.theme.input;
+    input.traits = .{ .glow = 1, .softness = 1 };
+    const worn = look.fromTraits(.from(input), .{});
+    try testing.expectEqual(false, worn.values.shadow.enabled.?);
+    try testing.expectEqual(kosm.Theme.Roles.Name.warning, worn.values.shadow.active.?.role);
+    try testing.expect(worn.values.shadow.range.? > 0);
+    try testing.expectEqual(false, worn.values.glow.enabled.?);
+    try testing.expectEqual(15, worn.values.glow.range.?);
 }
 
 test "alpha follows its rule while text reads, with the least blur reading at it" {
